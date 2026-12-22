@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Written by the manager on every run
+notes.md
+
+# Local only
+.env
+.pytest_cache/
+prompt.md

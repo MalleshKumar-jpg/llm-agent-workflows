@@ -1,0 +1,26 @@
+[project]
+name = "langgraph-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "MalleshKumar-jpg", email = "kmkumar0112@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.3.5",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+langgraph-project = "langgraph_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.11,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
