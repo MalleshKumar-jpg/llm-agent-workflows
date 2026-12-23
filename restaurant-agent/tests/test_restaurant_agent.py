@@ -132,7 +132,7 @@ def test_cook_and_serve_retries(run, rolls, nodes, status, cook_left, serve_left
         assert state["messages"][-1].text.startswith("Apologise")
 
 
-# ---------------- Test cases from prompt.md ----------------
+# Test cases
 def test_tc1_order_retries_exhausted(run):
     state, path = run([intent("unrelated"), order("Paneer Tikka", 5), order("Sushi", 1)])
     assert path == ["ask_user", "ask_user", "order_confirm", "ask_user", "order_confirm"]

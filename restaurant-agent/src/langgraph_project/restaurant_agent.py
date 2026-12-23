@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 load_dotenv()
 
-# ---------------- Configuration ----------------
+# Configuration
 MODEL = "openai/gpt-oss-120b"
 
 # Dish name -> quantity in stock.
@@ -45,7 +45,7 @@ SERVE_ATTEMPTS = 2
 GREETING = "Welcome! Tell me one dish and the quantity you would like to order."
 
 
-# ---------------- State ----------------
+# State
 Status = Literal[
     "new",
     "user_replied",
@@ -92,7 +92,7 @@ def initial_state() -> OrderState:
     }
 
 
-# ---------------- LLM calls ----------------
+# LLM calls
 class UserIntent(BaseModel):
     """What the customer wants, based on their latest message."""
 
@@ -143,7 +143,7 @@ def write_reply(instruction: str, messages: list[AnyMessage]) -> str:
     return get_llm().invoke([prompt, *messages]).text
 
 
-# ---------------- Nodes ----------------
+# Nodes
 def ask_user(state: OrderState) -> dict:
     """Pause the graph, show the last AI message and wait for the user's answer."""
     answer = interrupt(state["messages"][-1].text)
@@ -294,7 +294,7 @@ def serve(state: OrderState) -> dict:
     return {"status": "serve_failed", "serve_retries": state["serve_retries"] - 1}
 
 
-# ---------------- Edges ----------------
+# Edges
 def route_from_llm(state: OrderState) -> str:
     if state["final_result"]:
         return END
@@ -326,7 +326,7 @@ def build_graph():
     return graph.compile(checkpointer=InMemorySaver())
 
 
-# ---------------- Command line ----------------
+# Command line
 def print_step(node: str, update: dict | None) -> None:
     """Show which node ran and what it changed, so each run can be followed."""
     changes = {key: value for key, value in (update or {}).items() if key != "messages"}
